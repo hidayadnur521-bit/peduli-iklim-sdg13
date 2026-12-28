@@ -1,195 +1,268 @@
-
+/* 1. Mengatur tampilan dasar seluruh halaman */
 body {
-    margin: 0;
     font-family: Arial, sans-serif;
-    background-color: #f4f7fb;
-    color: #333;
+    line-height: 1.6;
+    margin: 0;
+    color: #293a31;
+    background: linear-gradient(rgba(239, 245, 241, .9), rgba(239, 245, 241, .9)), url("../images/tiger-carcass.jpg") center / cover fixed;
 }
 
-.container {
-    width: 90%;
-    max-width: 900px;
-    margin: 20px auto;
-}
-
-.site-header {
-    padding: 20px;
-    text-align: center;
+/* 2. Mengatur bagian header atau judul website */
+header {
+    background: linear-gradient(rgba(17, 48, 36, .72), rgba(17, 48, 36, .72)), url("../images/kalimantan-forest-fires.jpg") center / cover;
     color: white;
-    background-color: #2463a6;
+    text-align: center;
+    min-height: 180px;
+    box-sizing: border-box;
+    padding: 42px 20px;
 }
 
-.site-header h1,
-.site-header p {
-    margin: 5px 0;
+header h1 {
+    color: white;
+    margin: 0;
+    font-size: clamp(2rem, 5vw, 3rem);
 }
 
-.main-nav {
+header p {
+    margin: 8px 0 0;
+}
+
+/* 3. Mengatur navigasi dan footer */
+nav,
+footer {
+    background: #183e30;
+    color: white;
+    text-align: center;
+}
+
+/* Mengatur tautan navigasi */
+nav {
+    padding: 10px;
     display: flex;
     justify-content: center;
-    padding: 10px;
-    background-color: #173e69;
+    flex-wrap: wrap;
 }
 
-.main-nav a {
-    margin: 5px;
-    padding: 8px 12px;
-    color: white;
-    text-decoration: none;
-}
-
-.main-nav a:hover,
-.main-nav a.active {
-    background-color: white;
-    color: #173e69;
-}
-
-.hero,
-.card-grid,
-.stats-grid,
-.contact-grid {
-    display: grid;
-    gap: 15px;
-}
-
-.hero {
-    grid-template-columns: 2fr 1fr;
-    align-items: center;
-    padding: 20px;
-    background-color: white;
-}
-
-.hero img {
-    width: 100%;
-}
-
-.card-grid,
-.stats-grid {
-    grid-template-columns: repeat(3, 1fr);
-}
-
-.contact-grid {
-    grid-template-columns: 1fr 1fr;
-}
-
-.card,
-.stat-card,
-.content-section,
-.source-box,
-.page-heading,
-.accordion,
-.contact-form {
-    margin-bottom: 15px;
-    padding: 15px;
-    background-color: white;
-}
-
-.card,
-.stat-card {
-    text-align: center;
-}
-
-.stat-card strong {
-    display: block;
-    color: #2463a6;
-    font-size: 25px;
-}
-
-.eyebrow {
-    color: #2463a6;
-    font-weight: bold;
-}
-
-.button,
-.submit-button {
+nav a {
     display: inline-block;
-    border: none;
-    padding: 10px 15px;
-    background-color: #2463a6;
     color: white;
     text-decoration: none;
-    cursor: pointer;
+    margin: 3px;
+    padding: 8px 14px;
+    border-radius: 20px;
 }
 
-.accordion-button {
+/* Memberikan efek saat navigasi diarahkan atau halaman sedang aktif */
+nav a:hover,
+nav a[aria-current="page"] {
+    background: rgba(255, 255, 255, .16);
+}
+
+/* 4. Mengatur konten utama dan animasi */
+main {
+    max-width: 1000px;
+    margin: 32px auto;
+    padding: 0 20px;
+    opacity: 0;
+    transform: translateY(15px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+/* Menampilkan konten utama setelah class muncul ditambahkan JavaScript */
+main.muncul {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Mengatur tampilan setiap bagian konten */
+section {
+    background: rgba(255, 255, 255, .96);
+    padding: 26px;
+    margin-bottom: 20px;
+    border-radius: 14px;
+    box-shadow: 0 8px 24px rgba(25, 55, 39, .1);
+}
+
+/* Mengatur warna dan jarak judul */
+h1, h2, h3 {
+    color: #245c45;
+}
+
+section h2 {
+    margin-top: 0;
+    line-height: 1.3;
+}
+
+/* 5. Mengatur bagian pengantar menggunakan CSS Grid */
+.intro-section {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    align-items: center;
+}
+
+/* Mengatur gambar dan keterangannya */
+.iklim-figure {
+    margin: 0;
+}
+
+.iklim-figure img {
     width: 100%;
-    border: none;
-    padding: 10px;
-    text-align: left;
-    background-color: #e8f0f8;
-    cursor: pointer;
+    max-height: 320px;
+    object-fit: cover;
+    border-radius: 10px;
 }
 
-.accordion-panel {
-    padding: 5px 10px;
+.iklim-figure figcaption {
+    margin-top: 8px;
+    color: #627268;
+    font-size: .9rem;
 }
 
-.form-group {
-    margin-bottom: 12px;
+/* Mengatur tampilan kartu materi */
+.card {
+    margin: 16px 0;
+    padding: 18px;
+    background: #f3f8f4;
+    border-left: 4px solid #3d7958;
+    border-radius: 10px;
 }
 
-.form-group label {
-    display: block;
-    margin-bottom: 5px;
+.card h3 {
+    margin-top: 0;
 }
 
-.form-group input,
-.form-group textarea {
-    width: 100%;
-    padding: 8px;
+/* 6. Mengatur formulir kontak */
+form {
+    display: grid;
+    gap: 10px;
+    max-width: 640px;
+    margin: 24px auto 0;
 }
 
-.form-error {
-    min-height: 18px;
-    color: red;
-}
-
-.form-status {
-    color: green;
+/* Mengatur label dan kolom isian */
+form label {
     font-weight: bold;
 }
 
-.site-footer {
-    padding: 12px;
-    text-align: center;
+form input,
+form textarea {
+    box-sizing: border-box;
+    width: 100%;
+    padding: 11px;
+    border: 1px solid #cbd5d0;
+    border-radius: 8px;
+    font: inherit;
+}
+
+/* Memberikan tanda saat kolom isian dipilih */
+form input:focus,
+form textarea:focus {
+    outline: 2px solid #6f9c7e;
+    border-color: transparent;
+}
+
+form textarea {
+    min-height: 120px;
+    resize: vertical;
+}
+
+/* Mengatur tombol formulir */
+form button {
+    justify-self: start;
+    padding: 10px 20px;
+    border: 0;
+    border-radius: 8px;
+    background: #245c45;
     color: white;
-    background-color: #173e69;
+    font: inherit;
+    cursor: pointer;
 }
 
-.reveal {
-    opacity: 0;
+form button:hover {
+    background: #183e30;
 }
 
-.reveal.visible {
-    opacity: 1;
+/* 7. Mengatur tampilan footer */
+footer {
+    padding: 22px 20px;
 }
 
-/* Breakpoint tablet */
-@media (max-width: 768px) {
-    .hero,
-    .contact-grid {
-        grid-template-columns: 1fr;
-    }
-
-    .card-grid,
-    .stats-grid {
-        grid-template-columns: repeat(2, 1fr);
-    }
-
-    .main-nav {
-        flex-wrap: wrap;
-    }
+footer .iklim-figure {
+    margin: 0 auto 18px;
 }
 
-/* Breakpoint ponsel */
+footer .iklim-figure img {
+    height: 320px;
+    object-position: center 20%;
+}
+
+footer p {
+    margin: 12px 0 4px;
+}
+
+footer small {
+    display: block;
+    max-width: 900px;
+    margin: auto;
+    color: #d7e4dc;
+}
+
+footer a {
+    color: #b9e3c9;
+}
+
+/* 8. Responsif untuk HP kecil */
 @media (max-width: 480px) {
-    .card-grid,
-    .stats-grid {
+    .intro-section {
         grid-template-columns: 1fr;
     }
 
-    .main-nav a {
-        width: 40%;
-        text-align: center;
+    main {
+        margin: 20px auto;
+        padding: 0 12px;
+    }
+
+    section {
+        padding: 16px;
+    }
+
+    nav a {
+        padding: 8px 10px;
+    }
+
+    footer .iklim-figure img {
+        height: 180px;
+    }
+}
+
+/* 9. Responsif untuk HP besar */
+@media (min-width: 481px) and (max-width: 700px) {
+    .intro-section {
+        grid-template-columns: 1fr;
+    }
+
+    main {
+        margin: 20px auto;
+        padding: 0 14px;
+    }
+
+    section {
+        padding: 20px;
+    }
+
+    footer .iklim-figure img {
+        height: 200px;
+    }
+}
+
+/* 10. Responsif untuk tablet */
+@media (min-width: 701px) and (max-width: 1024px) {
+    main {
+        padding: 0 18px;
+    }
+
+    section {
+        padding: 22px;
     }
 }

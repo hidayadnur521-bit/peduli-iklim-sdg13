@@ -3,71 +3,48 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Form kontak Belajar Pintar.">
-    <title>Kontak - Belajar Pintar</title>
+    <title>Kontak - Peduli Iklim</title>
+
     <link rel="stylesheet" href="css_TA/style.css">
     <script src="javascript_TA/script.js" defer></script>
 </head>
 <body>
-    <header class="site-header">
-        <div class="container">
-            <h1>Kontak Belajar Pintar</h1>
-            <p>Kirim Pertanyaan atau Saran Anda</p>
-        </div>
+    <header>
+        <h1>Peduli Iklim</h1>
+        <p>Hubungi Kami</p>
     </header>
-
-    <nav class="main-nav" aria-label="Navigasi utama">
+    <nav>
         <a href="index.html">Beranda</a>
-        <a href="materi.html">Isu SDG 4</a>
-        <a href="tips.html">Tips Belajar</a>
-        <a href="tentang.html">Tentang</a>
-        <a class="active" href="kontak.html">Kontak</a>
+        <a href="materi.html">Materi</a>
+        <a href="kontak.html" aria-current="page">Kontak</a>
     </nav>
+    <main>
+        <section>
+            <h2>Formulir kontak</h2>
+            <p>Silakan sampaikan pertanyaan atau pesan mengenai perubahan ikim.</p>
+            <form>
+                <label for="nama">Nama:</label>
+                <input type="text" id="nama" name="nama">
 
-    <main class="container">
-        <section class="page-heading reveal">
-            <p class="eyebrow">Hubungi Kami</p>
-            <h2>Masukan untuk Pendidikan yang Lebih Baik</h2>
-            <p>Sampaikan ide atau pertanyaan Anda. Semua kolom wajib diisi.</p>
-        </section>
+                <label for="email">Email:</label>
+                <input type="email" id="email" name="email">
 
-        <section class="contact-grid reveal" aria-label="Informasi kontak dan form">
-            <aside class="content-section">
-                <h2>Kenapa Menghubungi Kami?</h2>
-                <ul>
-                    <li>Meminta penjelasan materi</li>
-                    <li>Memberi saran website</li>
-                    <li>Berbagi kegiatan pendidikan</li>
-                </ul>
-            </aside>
-
-            <form class="contact-form" id="contactForm" novalidate>
-                <div class="form-group">
-                    <label for="name">Nama</label>
-                    <input type="text" id="name" name="name" autocomplete="name" required>
-                    <p class="form-error" id="nameError" aria-live="polite"></p>
-                </div>
-
-                <div class="form-group">
-                    <label for="email">Email</label>
-                    <input type="email" id="email" name="email" autocomplete="email" required>
-                    <p class="form-error" id="emailError" aria-live="polite"></p>
-                </div>
-
-                <div class="form-group">
-                    <label for="message">Pesan</label>
-                    <textarea id="message" name="message" rows="5" required></textarea>
-                    <p class="form-error" id="messageError" aria-live="polite"></p>
-                </div>
-
-                <button class="submit-button" type="submit">Kirim Pesan</button>
-                <p class="form-status" id="formStatus" aria-live="polite"></p>
+                <label for="pesan">Pesan:</label>
+                <textarea id="pesan" name="pesan"></textarea>
+                <button type="submit">Kirim</button>
             </form>
         </section>
     </main>
-
-    <footer class="site-footer">
-        <p>&copy; 2026 penanganan Iklim</p>
+    <footer>
+        <figure class="iklim-figure">
+            <img src="images/pinus-hutan.jpg" alt="Hutan pinus Millbuie di Skotlandia" loading="lazy">
+        </figure>
+        <p>Website Pendidikan - SDG 13</p>
+        <small>
+            Foto judul: <a href="https://commons.wikimedia.org/wiki/File:Kalimantan_Forest_Fires.jpg">Kalimantan Forest Fires — MWul / Wikimedia Commons</a>.
+            Latar halaman: <a href="https://commons.wikimedia.org/wiki/File:Tiger_Carcass.jpg">Tiger Carcass — Wikimedia Commons (CC0)</a>.
+            Foto hutan pinus: <a href="https://commons.wikimedia.org/wiki/File:Scots_Pine_of_the_Millbuie_Forest_-_geograph.org.uk_-_7784790.jpg">Scots Pine of the Millbuie Forest — Julian Paren / Geograph (CC BY-SA 2.0)</a>.
+        </small>
     </footer>
 </body>
 </html>
